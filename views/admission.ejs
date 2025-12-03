@@ -1,0 +1,42 @@
+<%- include('layout') %>
+
+<h1 class="mb-4">Apply for Admission</h1>
+
+<form action="/admission/submit" method="POST" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input type="text" name="phone" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Grade Applying For</label>
+        <select name="grade" class="form-select" required>
+            <option>Grade 1</option>
+            <option>Grade 2</option>
+            <option>Grade 3</option>
+            <option>Grade 4</option>
+            <option>Grade 5</option>
+        </select>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Message</label>
+        <textarea name="message" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </div>
+</form>
+
+<%- include('footer') %>

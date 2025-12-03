@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: school-web-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: school-web
+  template:
+    metadata:
+      labels:
+        app: school-web
+    spec:
+      containers:
+      - name: web
+        image: your-dockerhub-username/school-web:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_HOST
+          value: school-mysql
+        - name: DB_USER
+          value: root
+        - name: DB_PASSWORD
+          value: rootpassword
+        - name: DB_NAME
+          value: school
